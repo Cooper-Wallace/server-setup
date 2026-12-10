@@ -1,0 +1,16 @@
+# Minimal headless Ubuntu Server LTS packages
+ca-certificates
+curl
+wget
+git
+jq
+ripgrep
+htop
+btop
+tmux
+tree
+unzip
+ufw
+fail2ban
+unattended-upgrades
+ncdu

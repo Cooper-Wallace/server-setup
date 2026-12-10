@@ -1,0 +1,29 @@
+# Secrets and credentials
+*.key
+*.pem
+*.secret
+id_rsa
+id_ed25519
+*.env
+*.env.local
+.env
+
+# Backup, temp, and log files
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+*.log.*
+logs/
+**/logs/
+
+# Caches
+.cache/
+__pycache__/
+*.pyc
+
+# Editor metadata
+.vscode/
+.idea/
