@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -76,6 +77,38 @@ class TestBootstrapSuite(unittest.TestCase):
                         0,
                         f"bash -n failed for {script}: {result.stderr}",
                     )
+
+    def test_no_quoted_tilde_literals(self) -> None:
+        """No double-quoted tilde literals (SC2088) appear in shell scripts."""
+        scripts = [BOOTSTRAP_SH, *sorted((REPO_ROOT / "scripts").rglob("*.sh"))]
+        for script in scripts:
+            with self.subTest(script=str(script.relative_to(REPO_ROOT))):
+                content = script.read_text(encoding="utf-8")
+                self.assertNotIn(
+                    '"~/',
+                    content,
+                    f"Found double-quoted tilde literal in {script.relative_to(REPO_ROOT)}",
+                )
+
+    def test_shellcheck_warnings(self) -> None:
+        """All shell scripts pass shellcheck --severity=warning -x when available."""
+        shellcheck = shutil.which("shellcheck")
+        if shellcheck is None:
+            self.skipTest("shellcheck is not installed")
+
+        scripts = [BOOTSTRAP_SH, *sorted((REPO_ROOT / "scripts").rglob("*.sh"))]
+        result = subprocess.run(
+            [shellcheck, "--severity=warning", "-x", *(str(s) for s in scripts)],
+            cwd=REPO_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(
+            result.returncode,
+            0,
+            f"shellcheck failed:\n{result.stdout}\n{result.stderr}",
+        )
 
     def test_is_ubuntu_server_detection(self) -> None:
         """is_ubuntu_server matches Ubuntu Server and rejects non-Ubuntu hosts."""

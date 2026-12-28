@@ -67,10 +67,10 @@ link_dotfile "${DOTFILES_DIR}/bash/.bash_aliases" "${HOME}/.bash_aliases"
 BASHRC="${HOME}/.bashrc"
 SOURCE_BLOCK='[ -f ~/.bash_aliases ] && . ~/.bash_aliases'
 if [[ -f "${BASHRC}" ]] && grep -Fq ".bash_aliases" "${BASHRC}"; then
-    log_info "~/.bashrc already references .bash_aliases."
+    log_info "${HOME}/.bashrc already references .bash_aliases."
 else
     if [[ "${DRY_RUN}" == "true" ]]; then
-        log_dry "Ensure ${BASHRC} sources ~/.bash_aliases"
+        log_dry "Ensure ${BASHRC} sources ${HOME}/.bash_aliases"
     else
         printf '\n# Added by server-setup Stage 02\n%s\n' "${SOURCE_BLOCK}" >> "${BASHRC}"
     fi
