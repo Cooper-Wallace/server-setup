@@ -7,15 +7,10 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
-  pull-requests: write
-  statuses: write
+  contents: read
+  pull-requests: read
 
 jobs:
-  validate-pr:
-    if: github.event_name == 'pull_request'
-    uses: Cooper-Wallace/repokit/.github/workflows/semantic-pr.yml@main
-
   ci:
-    uses: Cooper-Wallace/repokit/.github/workflows/reusable-bash.yml@main
+    uses: Cooper-Wallace/repokit/.github/workflows/reusable-ci.yml@v1
     secrets: inherit
